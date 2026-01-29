@@ -1,0 +1,225 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Hey You 💌</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet" />
+
+    <style>
+      body {
+        font-family: "Quicksand", sans-serif;
+        background: radial-gradient(circle at top left, #fde2e4, transparent 40%), radial-gradient(circle at bottom right, #dbeafe, transparent 45%), linear-gradient(135deg, #fbcfe8, #dbeafe);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      #container {
+        position: relative;
+        max-width: 520px;
+        text-align: center;
+
+        margin: auto;
+        padding: 40px 35px;
+        background: linear-gradient(180deg, #fff5f7, #ffffff);
+        border-radius: 32px;
+        box-shadow:
+          0 20px 50px rgba(236, 72, 153, 0.25),
+          inset 0 0 0 2px rgba(236, 72, 153, 0.25);
+      }
+      #container:hover {
+        transform: translateY(-3px);
+        transition: 0.3s ease;
+      }
+      h3 {
+        font-size: 28px;
+        margin: 20px 0;
+        animation: fadeIn 0.6s ease forwards;
+      }
+
+      #questionImage {
+        max-width: 260px;
+        border-radius: 20px;
+        margin: 20px auto;
+        display: block;
+      }
+
+      #buttons {
+        margin-top: 25px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      button {
+        padding: 14px 34px;
+        font-size: 18px;
+        font-family: "Allura", cursive;
+        margin: 10px;
+        cursor: pointer;
+        border: none;
+        border-radius: 40px;
+        background: linear-gradient(135deg, #3b82f6, #ec4899);
+        color: white;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+      }
+
+      button:hover {
+        transform: scale(1.08);
+      }
+
+      /* 🌸 Toast */
+      #toastOverlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+      }
+
+      #toast {
+        background: white;
+        padding: 25px 30px;
+        border-radius: 22px;
+        max-width: 320px;
+        text-align: center;
+        transform: scale(1);
+        transition: transform 0.3s ease;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      }
+
+      #toast h4 {
+        font-size: 22px;
+        margin-bottom: 18px;
+      }
+
+      .secondary {
+        background: #cbd5f5;
+        color: #1e3a8a;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="container">
+      <img id="questionImage" src="" />
+      <h3 id="question"></h3>
+      <div id="buttons"></div>
+    </div>
+
+    <!-- 🌸 Toast -->
+    <div id="toastOverlay">
+      <div id="toast">
+        <h4 id="toastText">Are you sure? 🥺</h4>
+        <button onclick="acceptValentine()">Okay yes 💘</button>
+        <button class="secondary" onclick="growToast()">I'm sure</button>
+      </div>
+    </div>
+
+    <script>
+      const questions = [
+        {
+          text: "Hey handsome, how you doinggg? 😌<br>Want in on a secret?",
+          options: ["YES", "GO ON"],
+        },
+        {
+          text: "I’m planning something slightly chaotic 😏<br>Are you feeling 'chill' or 'spicy & wild'?",
+          options: ["SWEET", "SPICY"],
+        },
+        {
+          text: "Good choice! I’m getting into a little trouble on Valentine’s Day 💙<br>I need a partner who can keep a secret.",
+          options: ["I’M GAME", "LET’S RIDE"],
+        },
+        {
+          text: "Perfect. Then it’s official!! 💌<br>Will you be my Valentine for now and forever?",
+          options: ["YES", "YES, PLEASE", "FOREVER", "NO"],
+        },
+      ];
+
+      let index = 0;
+
+      let toastScale = 1;
+      let noClicks = 0;
+
+      const toastMessages = ["Are you sure? 🥺", "Like… really sure?? 😳", "WAIT THINK AGAIN 😭", "Okay no now I’m stressed", "HELLO??? ARE YOU SURE???", "THIS IS YOUR FINAL WARNING 😤💔", "WHY ARE YOU LIKE THIS 😭😭", "OKAY NOW THIS IS PERSONAL"];
+
+      show();
+
+      function show() {
+        const q = document.getElementById("question");
+        const img = document.getElementById("questionImage");
+        const buttons = document.getElementById("buttons");
+
+        q.innerHTML = questions[index].text;
+        img.src = `images/${index + 1}.png`;
+
+        buttons.innerHTML = "";
+
+        questions[index].options.forEach((label) => {
+          const btn = document.createElement("button");
+          btn.innerText = label;
+
+          if (label === "NO") {
+            btn.onclick = () => {
+              document.getElementById("toastOverlay").style.display = "flex";
+            };
+          } else {
+            btn.onclick = next;
+          }
+
+          buttons.appendChild(btn);
+        });
+      }
+
+      function next() {
+        index++;
+        if (index < questions.length) {
+          show();
+        } else {
+          acceptValentine();
+        }
+      }
+
+      function growToast() {
+        noClicks++;
+        toastScale += 0.2;
+
+        const toast = document.getElementById("toast");
+        const text = document.getElementById("toastText");
+
+        toast.style.transform = `scale(${toastScale})`;
+        text.innerText = toastMessages[Math.min(noClicks, toastMessages.length - 1)];
+      }
+
+      function acceptValentine() {
+        const img = document.getElementById("questionImage");
+
+        document.getElementById("toastOverlay").style.display = "none";
+        document.getElementById("question").innerHTML = "I &lt;3 U 💙💖<br><br>Happy Valentine’s Day 🥹";
+
+        document.getElementById("buttons").style.display = "none";
+
+        // show final image
+        img.style.display = "block";
+        img.src = "images/5.png";
+      }
+    </script>
+  </body>
+</html>
